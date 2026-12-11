@@ -40,7 +40,7 @@ py -c "import tkinter; print('Tkinter is available')"
 2. Open a terminal in the project directory:
 
    ```powershell
-   cd "C:\ASUS-TUF-ANISH\T U F\BIT.code\Smart-Water-Consumption-Monitoring-System_PP"
+   cd Smart-Water-Consumption-Monitoring-System_PP
    ```
 
 3. No third-party Python packages are required.

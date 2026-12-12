@@ -1,9 +1,10 @@
 import csv
+from datetime import datetime
 import os
 import tkinter as tk
 from tkinter import messagebox, ttk
 
-FILE_NAME = "water_data.csv"
+FILE_NAME = os.path.join(os.path.dirname(os.path.abspath(__file__)), "water_data.csv")
 DAILY_LIMIT = 500.0  # Threshold in liters for excessive consumption
 
 
@@ -23,6 +24,14 @@ def add_record():
 
     if not hh_id or not date or not liters_str:
         messagebox.showerror("Input Error", "All fields are required.")
+        return
+
+    try:
+        datetime.strptime(date, "%d-%m-%Y")
+    except ValueError:
+        messagebox.showerror(
+            "Input Error", "Enter a valid date in DD-MM-YYYY format."
+        )
         return
 
     try:
@@ -70,7 +79,8 @@ def load_records():
             reader = csv.reader(file)
             next(reader, None)  # Skip header row
             for row in reader:
-                tree.insert("", tk.END, values=row)
+                if len(row) == 4:
+                    tree.insert("", tk.END, values=row)
 
 
 # 4. Calculate usage trend for a specific household
@@ -87,8 +97,11 @@ def analyze_trend():
         reader = csv.reader(file)
         next(reader, None)
         for row in reader:
-            if row[0].lower() == target_id.lower():
-                readings.append(float(row[2]))
+            if len(row) == 4 and row[0].lower() == target_id.lower():
+                try:
+                    readings.append(float(row[2]))
+                except (TypeError, ValueError):
+                    continue
 
     if not readings:
         lbl_result.config(text=f"No records found for '{target_id}'.")

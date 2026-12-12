@@ -11,6 +11,8 @@ A lightweight desktop application built with Python and Tkinter for recording ho
 - Detect increasing, decreasing, or stable usage trends
 - Flag usage above 500 liters per day as excessive
 - Display warning and success alerts through the GUI
+- Validate household ID, numeric usage, and date input
+- Ignore malformed CSV rows without crashing the application
 
 ## Technologies Used
 
@@ -20,10 +22,10 @@ A lightweight desktop application built with Python and Tkinter for recording ho
 
 ## Requirements
 
-- Windows with Python 3 installed
+- Python 3
 - Tkinter, included with most standard Python installations
 
-To verify that Tkinter is available:
+To verify that Tkinter is available on Windows:
 
 ```powershell
 py -c "import tkinter; print('Tkinter is available')"
@@ -34,20 +36,20 @@ py -c "import tkinter; print('Tkinter is available')"
 1. Clone or download the repository:
 
    ```powershell
-   git clone https://github.com/anish-rik/Smart-Water-Consumption-Monitoring-System.git
+   git clone <repository-url>
    ```
 
-2. Open a terminal in the project directory:
+2. Open a terminal and change to the cloned project directory:
 
    ```powershell
-   cd "C:\ASUS-TUF-ANISH\T U F\BIT.code\Smart-Water-Consumption-Monitoring-System_PP"
+   cd Smart-Water-Consumption-Monitoring-System
    ```
 
 3. No third-party Python packages are required.
 
 ## Running the Application
 
-Open a GUI window without keeping a terminal window open:
+On Windows, open a GUI window without keeping a terminal window open:
 
 ```powershell
 pyw Main.py
@@ -59,7 +61,15 @@ Alternatively, run it from a terminal:
 py Main.py
 ```
 
+On macOS or Linux, use:
+
+```bash
+python3 Main.py
+```
+
 You can also open `Main.py` in VS Code and run it with the Python extension.
+
+The application stores `water_data.csv` beside `Main.py`, so it will use the same data file regardless of the terminal's working directory.
 
 ## How to Use
 
@@ -90,8 +100,6 @@ H101,01-12-2026,320.0,NORMAL
 H102,01-12-2026,540.0,EXCESSIVE
 ```
 
-> The application uses `water_data.csv` internally. If you have existing data in `Water_Data.csv`, rename or copy it to `water_data.csv` before running the application.
-
 ## Project Structure
 
 ```text
@@ -99,8 +107,7 @@ Smart-Water-Consumption-Monitoring-System/
 |-- Main.py
 |-- README.md
 |-- LICENSE
-|-- Water_Data.csv
-|-- water_data.csv       # Created by the application when missing
+|-- water_data.csv
 ```
 
 ## Main Components

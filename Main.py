@@ -6,6 +6,7 @@ from tkinter import messagebox, ttk
 
 FILE_NAME = os.path.join(os.path.dirname(os.path.abspath(__file__)), "water_data.csv")
 DAILY_LIMIT = 500.0  # Threshold in liters for excessive consumption
+STABLE_TOLERANCE_PERCENT = 5.0
 
 
 # 1. Initialize CSV file with headers if it doesn't exist
@@ -113,12 +114,12 @@ def analyze_trend():
 
     if len(readings) < 2:
         trend = "Insufficient data (need 2+ entries)"
+    elif abs(latest - avg) <= avg * (STABLE_TOLERANCE_PERCENT / 100):
+        trend = "STABLE (Within 5% of average)"
     elif latest > avg:
         trend = "INCREASING (Above average)"
     elif latest < avg:
         trend = "DECREASING (Below average)"
-    else:
-        trend = "STABLE"
 
     lbl_result.config(
         text=f"Household: {target_id} | Days: {len(readings)} | "

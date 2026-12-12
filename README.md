@@ -9,6 +9,7 @@ A lightweight desktop application built with Python and Tkinter for recording ho
 - Display all consumption records in a table
 - Calculate total, average, and latest usage for a household
 - Detect increasing, decreasing, or stable usage trends
+- Treat usage within 5% of the household average as stable
 - Flag usage above 500 liters per day as excessive
 - Display warning and success alerts through the GUI
 - Validate household ID, numeric usage, and date input
@@ -36,7 +37,7 @@ py -c "import tkinter; print('Tkinter is available')"
 1. Clone or download the repository:
 
    ```powershell
-   git clone <repository-url>
+   git clone https://github.com/anish-rik/Smart-Water-Consumption-Monitoring-System.git
    ```
 
 2. Open a terminal and change to the cloned project directory:
@@ -85,12 +86,12 @@ Usage above **500 liters** per day is marked as `EXCESSIVE`; usage at or below t
 
 The application creates `water_data.csv` in the project directory if it does not already exist. The CSV file contains the following fields:
 
-| Field | Description |
-|---|---|
-| Household_ID | Identifier for the household |
-| Date | Consumption date in DD-MM-YYYY format |
-| Liters | Water consumed in liters |
-| Status | `NORMAL` or `EXCESSIVE` |
+|    Field     |             Description                 |
+|--------------|-----------------------------------------|
+| Household_ID | Identifier for the household            |
+| Date         | Consumption date in DD-MM-YYYY format   |
+| Liters       | Water consumed in liters                |
+| Status       | `NORMAL` or `EXCESSIVE`                 |
 
 Example:
 
